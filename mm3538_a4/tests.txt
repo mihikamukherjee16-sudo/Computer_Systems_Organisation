@@ -1,0 +1,147 @@
+CMDS: 5@0x10 6@0x20
+add x7, x5, x6
+add x0, x5, x6
+OUTS: 5@0x10 6@0x20 7@0x30
+
+CMDS: 5@0xffffffffffffffff 6@0x1
+add x7, x5, x6
+add x28, x5, x5
+OUTS: 5@0xffffffffffffffff 6@0x1 28@0xfffffffffffffffe
+
+CMDS: 5@0x5 6@0x9
+sub x7, x5, x6
+sub x28, x6, x5
+OUTS: 5@0x5 6@0x9 7@0xfffffffffffffffc 28@0x4
+
+CMDS: 5@0xff00ff00ff00ff00 6@0x0ff00ff00ff00ff0
+and x7, x5, x6
+and x28, x5, x0
+OUTS: 5@0xff00ff00ff00ff00 6@0x0ff00ff00ff00ff0 7@0x0f000f000f000f00
+
+CMDS: 5@0xffffffffffffffff 6@0x1
+slt x7, x5, x6
+slt x28, x6, x5
+slt x29, x5, x5
+OUTS: 5@0xffffffffffffffff 6@0x1 7@0x1
+
+CMDS: 5@0x1 6@0x3f
+sll x7, x5, x6
+addi x28, x0, 64
+sll x29, x5, x28
+addi x30, x0, 4
+sll x31, x5, x30
+OUTS: 5@0x1 6@0x3f 7@0x8000000000000000 28@0x40 29@0x1 30@0x4 31@0x10
+
+CMDS: 5@0x8000000000000000 6@0x4 7@0x7000000000000000
+sra x28, x5, x6
+sra x29, x7, x6
+sra x30, x5, x0
+OUTS: 5@0x8000000000000000 6@0x4 7@0x7000000000000000 28@0xf800000000000000 29@0x0700000000000000 30@0x8000000000000000
+
+CMDS: 5@0xf0f0
+addi x6, x5, -1
+andi x7, x5, 0x0ff
+andi x28, x5, -256
+ori x29, x5, 0x0f
+ori x30, x5, -1
+xori x31, x5, -1
+OUTS: 5@0xf0f0 6@0xf0ef 7@0xf0 28@0xf000 29@0xf0ff 30@0xffffffffffffffff 31@0xffffffffffff0f0f
+
+CMDS:
+addi x5, x0, 2047
+addi x6, x0, -2048
+addi x0, x0, 5
+add x7, x0, x5
+OUTS: 5@0x7ff 6@0xfffffffffffff800 7@0x7ff
+
+CMDS:
+lui x5, 0x12345
+lui x6, 0x80000
+lui x7, 0xfffff
+lui x28, 0
+lui x29, 0x7ffff
+OUTS: 5@0x12345000 6@0xffffffff80000000 7@0xfffffffffffff000 29@0x7ffff000
+
+CMDS: 5@0x1122334455667788 6@0x1000
+sd x5, 0(x6)
+ld x7, 0(x6)
+sd x5, -8(x6)
+ld x28, -8(x6)
+sd x5, 16(x6)
+ld x29, 16(x6)
+OUTS: 5@0x1122334455667788 6@0x1000 7@0x1122334455667788 28@0x1122334455667788 29@0x1122334455667788
+
+CMDS: 5@0xdeadbeef 6@0x2000 7@0x12345678
+sw x5, 0(x6)
+lw x28, 0(x6)
+sw x7, 4(x6)
+lw x29, 4(x6)
+ld x30, 0(x6)
+OUTS: 5@0xdeadbeef 6@0x2000 7@0x12345678 28@0xffffffffdeadbeef 29@0x12345678 30@0x12345678deadbeef
+
+CMDS: 5@0x1280 6@0x3000 7@0x7f
+sb x5, 0(x6)
+sb x7, 1(x6)
+lb x28, 0(x6)
+lb x29, 1(x6)
+lw x30, 0(x6)
+OUTS: 5@0x1280 6@0x3000 7@0x7f 28@0xffffffffffffff80 29@0x7f 30@0x7f80
+
+CMDS: 5@0xffffffffffffffff 6@0x4000 7@0xab
+sd x5, 0(x6)
+sb x7, 3(x6)
+ld x28, 0(x6)
+lb x29, 3(x6)
+OUTS: 5@0xffffffffffffffff 6@0x4000 7@0xab 28@0xffffffffabffffff 29@0xffffffffffffffab
+
+CMDS: 5@0x55 6@0x5000
+sw x5, 0(x6)
+lw x0, 0(x6)
+ld x7, 8(x6)
+add x28, x0, x5
+OUTS: 5@0x55 6@0x5000 28@0x55
+
+CMDS:
+addi x5, x0, 1
+addi x6, x0, 1
+beq x5, x6, skip
+addi x7, x0, 99
+skip:
+addi x28, x0, 7
+OUTS: 5@0x1 6@0x1 28@0x7
+
+CMDS:
+addi x5, x0, 1
+addi x6, x0, 2
+beq x5, x6, end
+addi x7, x0, 99
+end:
+addi x28, x0, 7
+OUTS: 5@0x1 6@0x2 7@0x63 28@0x7
+
+CMDS:
+addi x5, x0, 3
+addi x6, x0, 0
+loop:
+beq x5, x0, done
+add x6, x6, x5
+addi x5, x5, -1
+beq x0, x0, loop
+done:
+addi x7, x0, 1
+OUTS: 6@0x6 7@0x1
+
+CMDS:
+start:
+addi x5, x0, 5
+beq x5, x5, start + 12
+addi x6, x0, 1
+addi x7, x0, 2
+OUTS: 5@0x5 7@0x2
+
+CMDS: 5@0x100000000 6@0x0
+beq x5, x6, t
+addi x7, x0, 1
+t:
+addi x28, x0, 2
+OUTS: 5@0x100000000 7@0x1 28@0x2

@@ -1,0 +1,5 @@
+lui x5, 0x12345
+lui x6, 0x80000
+lui x7, 0xfffff
+lui x28, 0
+lui x29, 0x7ffff

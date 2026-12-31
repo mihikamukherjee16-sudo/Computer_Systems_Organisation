@@ -1,0 +1,20 @@
+CMDS:
+addi ra, zero, 0x155
+andi sp, ra, 0x1b9
+OUTS: 1@0x155 2@0x111
+
+CMDS: 8@0xbeef 2@0xbee 9@0xef
+addi x8,  x8, 9
+add x1, x8, x9
+add x1, x1, x2
+OUTS: 1@0xcbd5 2@0xbee 8@0xbef8 9@0xef
+
+CMDS:
+lui ra, 0x65432
+addi ra, ra, 291 # 0x65432123
+addi s1, s1, -400
+addi sp, ra, 0
+addi gp, zero, 1
+sub gp, gp, sp
+lui s2, 0xdeadc
+OUTS: 1@0x65432123 2@0x65432123 3@0xffffffff9abcdede 9@0xfffffffffffffe70 18@0xffffffffdeadc000
