@@ -1,0 +1,7 @@
+#!/bin/bash
+DIR="$( cd "$( dirname "$0" )" && pwd )"
+if [ -z "$1" ]; then
+    env -i /usr/local/bin/qemu-riscv64 -B 0x14000 -R 256G -L /opt/riscv/sysroot -s 8388608 "$DIR/browser"
+else
+    cat "$1" | env -i /usr/local/bin/qemu-riscv64 -B 0x14000 -R 256G -L /opt/riscv/sysroot -s 8388608 "$DIR/browser"
+fi

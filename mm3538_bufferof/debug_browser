@@ -1,0 +1,10 @@
+#!/bin/bash
+DIR="$( cd "$( dirname "$0" )" && pwd )"
+echo "Copy paste the next two lines one-by-one into another terminal:"
+echo "docker exec -it \`docker ps -f name=testing -q\` bash"
+echo "gdb -ex 'target remote localhost:1234' -ex 'set sysroot /opt/riscv/sysroot' browser"
+if [ -z "$1" ]; then
+    env -i /usr/local/bin/qemu-riscv64 -g 1234 -B 0x14000 -R 256G -L /opt/riscv/sysroot -s 8388608 "$DIR/browser"
+else
+    cat "$1" | env -i /usr/local/bin/qemu-riscv64 -g 1234 -B 0x14000 -R 256G -L /opt/riscv/sysroot -s 8388608 "$DIR/browser"
+fi
